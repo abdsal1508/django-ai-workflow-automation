@@ -46,5 +46,8 @@ Use a user created by `createsuperuser` with HTTP Basic Auth for **local demo on
 ## Algorithms
 V tasks and E dependencies: topological ordering is O((V+E) log V) worst-case time with a min-heap, O(V+E) space. A hash-map indexes tasks for O(1) expected lookup.
 
+## Optional AI and MySQL
+Set GEMINI_API_KEY in your shell to enable POST /api/product-copy/. The endpoint requests structured JSON, limits input and output, and returns provider usage metadata. For MySQL install mysqlclient and set DB_ENGINE=mysql, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST and DB_PORT. See [API](docs/api.md) and [schema](docs/schema.md).
+
 ## Limitations
-This is a starter version, **not a production-ready generative AI application**. AI-provider integration, Celery, Redis, PostgreSQL, retry scheduling, Docker and CI are not implemented. Runtime integration tests have not yet been verified in a provisioned Django environment. Production deployments require a strong `DJANGO_SECRET_KEY`, HTTPS, appropriate hosts and authentication hardening.
+AI-assisted portfolio sample. Runtime integration and live provider calls have not been verified. Execution is synchronous; no Celery or Docker required. Local cache throttling is not a distributed quota. Use HTTPS and a strong secret in deployment.
